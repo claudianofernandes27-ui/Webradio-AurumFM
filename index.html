@@ -1,0 +1,782 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+  <title>AURUM FM - The Golden Standard of Sound</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', 'Inter', system-ui, -apple-system, sans-serif;
+    }
+
+    body {
+      background: #0a0a0a;
+      min-height: 100vh;
+      padding: 20px;
+      position: relative;
+      background-image: radial-gradient(circle at 25% 0%, #1a1a1a, #020202 90%);
+    }
+
+    /* Glassmorphism + Luxury Accents */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .gold-text {
+      color: #e4c47e;
+      text-shadow: 0 0 8px rgba(228, 196, 126, 0.3);
+    }
+
+    .glow-card {
+      background: rgba(12, 12, 18, 0.85);
+      backdrop-filter: blur(2px);
+      border: 1px solid rgba(228, 196, 126, 0.4);
+      border-radius: 32px;
+      box-shadow: 0 20px 35px -12px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(228, 196, 126, 0.15) inset;
+      transition: all 0.2s ease;
+      margin-bottom: 24px;
+    }
+
+    /* TOPBAR com LED animado */
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 20px;
+      margin-bottom: 30px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .logo-circle {
+      width: 75px;
+      height: 75px;
+      background: linear-gradient(135deg, #1f1b10, #0e0c08);
+      border: 2px solid #e4c47e;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 42px;
+      font-weight: bold;
+      color: #e4c47e;
+      box-shadow: 0 0 12px rgba(228,196,126,0.4);
+    }
+
+    .brand h1 {
+      font-size: 44px;
+      letter-spacing: 2px;
+      background: linear-gradient(135deg, #f5e3b3, #c9a947);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .brand p {
+      color: #c9b179;
+      font-size: 18px;
+      font-weight: 500;
+    }
+
+    /* LED animado - verde/vermelho piscante */
+    .live-led {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: rgba(0, 0, 0, 0.6);
+      padding: 10px 20px;
+      border-radius: 60px;
+      backdrop-filter: blur(4px);
+      border: 1px solid rgba(228,196,126,0.4);
+    }
+
+    .led {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background-color: #2ecc2e;
+      box-shadow: 0 0 8px #2ecc2e;
+      transition: 0.1s;
+    }
+
+    .led.blink-green {
+      animation: pulseGreen 1.2s infinite step-start;
+    }
+
+    .led.blink-red {
+      animation: pulseRed 1s infinite step-start;
+    }
+
+    @keyframes pulseGreen {
+      0%, 100% { background-color: #2ecc2e; box-shadow: 0 0 8px #2ecc2e; }
+      50% { background-color: #0f3d0f; box-shadow: 0 0 2px #2ecc2e; }
+    }
+
+    @keyframes pulseRed {
+      0%, 100% { background-color: #e63946; box-shadow: 0 0 10px #e63946; }
+      50% { background-color: #5a1e24; box-shadow: 0 0 2px #e63946; }
+    }
+
+    .live-text {
+      font-weight: bold;
+      color: #e4c47e;
+      letter-spacing: 1px;
+    }
+
+    /* Banner refinado */
+    .banner-img {
+      width: 100%;
+      height: 320px;
+      object-fit: cover;
+      border-radius: 28px;
+      opacity: 0.9;
+      transition: 0.4s;
+    }
+
+    /* Player + Equalizador */
+    .player-grid {
+      display: grid;
+      grid-template-columns: 240px 1fr;
+      gap: 32px;
+      padding: 32px;
+      align-items: center;
+    }
+
+    .vinyl-logo {
+      width: 220px;
+      height: 220px;
+      background: radial-gradient(circle, #2a241a, #0f0e0b);
+      border-radius: 50%;
+      border: 2px solid #e4c47e;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 56px;
+      font-weight: bold;
+      color: #e4c47e;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.5), inset 0 0 20px rgba(228,196,126,0.2);
+    }
+
+    .now-info {
+      margin-bottom: 20px;
+    }
+
+    .now-playing-label {
+      font-size: 14px;
+      letter-spacing: 3px;
+      color: #e4c47e;
+      text-transform: uppercase;
+    }
+
+    .song-title {
+      font-size: 44px;
+      font-weight: 700;
+      margin: 8px 0;
+      background: linear-gradient(to right, #fff, #e4c47e);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .song-sub {
+      font-size: 22px;
+      color: #bcb09b;
+    }
+
+    /* equalizador animado */
+    .equalizer {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      height: 48px;
+      margin: 20px 0 12px;
+    }
+
+    .eq-bar {
+      width: 6px;
+      height: 18px;
+      background: linear-gradient(to top, #e4c47e, #f3de9c);
+      border-radius: 4px;
+      transition: height 0.1s ease;
+    }
+
+    .eq-bar.active {
+      animation: bounceBar 0.5s infinite alternate ease-in-out;
+    }
+
+    @keyframes bounceBar {
+      0% { height: 10px; }
+      100% { height: 40px; }
+    }
+
+    .play-circle {
+      width: 100px;
+      height: 100px;
+      background: #e4c47e;
+      border: none;
+      border-radius: 50%;
+      font-size: 44px;
+      color: #0a0a0a;
+      cursor: pointer;
+      margin-top: 10px;
+      transition: 0.2s;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+    }
+
+    .play-circle:hover {
+      transform: scale(1.02);
+      background: #f3da9c;
+    }
+
+    audio {
+      width: 100%;
+      margin-top: 20px;
+      filter: drop-shadow(0 0 4px #e4c47e);
+      border-radius: 40px;
+    }
+
+    /* Stats cards */
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      padding: 28px;
+    }
+
+    .stat-item {
+      text-align: center;
+      border-right: 1px solid rgba(228,196,126,0.2);
+    }
+    .stat-item:last-child { border-right: none; }
+
+    .stat-value {
+      font-size: 36px;
+      font-weight: bold;
+      color: #e4c47e;
+    }
+
+    /* ÁREA DE LOGIN MODAL */
+    .login-area {
+      display: flex;
+      justify-content: flex-end;
+      margin-bottom: 18px;
+    }
+
+    .login-btn {
+      background: rgba(228,196,126,0.1);
+      border: 1px solid #e4c47e;
+      padding: 10px 24px;
+      border-radius: 40px;
+      color: #e4c47e;
+      font-weight: bold;
+      cursor: pointer;
+      backdrop-filter: blur(8px);
+      transition: 0.2s;
+    }
+    .login-btn:hover {
+      background: rgba(228,196,126,0.3);
+    }
+
+    .user-badge {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(0,0,0,0.6);
+      padding: 6px 20px;
+      border-radius: 40px;
+      border: 1px solid #e4c47e;
+      color: #e4c47e;
+    }
+
+    .modal {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.85);
+      backdrop-filter: blur(8px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+      visibility: hidden;
+      opacity: 0;
+      transition: 0.2s;
+    }
+
+    .modal.active {
+      visibility: visible;
+      opacity: 1;
+    }
+
+    .modal-card {
+      background: #111317;
+      border: 1px solid #e4c47e;
+      border-radius: 40px;
+      padding: 40px;
+      width: 90%;
+      max-width: 420px;
+      text-align: center;
+      box-shadow: 0 30px 40px #00000055;
+    }
+
+    .modal-card input {
+      width: 100%;
+      padding: 14px;
+      margin: 14px 0;
+      background: #1e1e24;
+      border: 1px solid #e4c47e80;
+      border-radius: 60px;
+      color: white;
+      font-size: 16px;
+    }
+
+    .modal-card button {
+      background: #e4c47e;
+      border: none;
+      color: #0a0a0a;
+      padding: 12px 28px;
+      border-radius: 40px;
+      font-weight: bold;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+
+    .close-modal {
+      background: none;
+      border: 1px solid #aaa;
+      color: #bbb;
+      margin-left: 12px;
+    }
+
+    .stream-section {
+      padding: 30px;
+    }
+
+    .stream-flex {
+      display: flex;
+      gap: 16px;
+      margin-top: 18px;
+      flex-wrap: wrap;
+    }
+
+    .stream-flex input {
+      flex: 1;
+      background: #181818;
+      border: 1px solid #3a3324;
+      border-radius: 60px;
+      padding: 16px 20px;
+      color: white;
+    }
+
+    .gold-btn {
+      background: transparent;
+      border: 1px solid #e4c47e;
+      padding: 16px 28px;
+      border-radius: 60px;
+      color: #e4c47e;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    footer {
+      text-align: center;
+      padding: 30px;
+      color: #706b5c;
+      font-size: 14px;
+    }
+
+    @media (max-width: 750px) {
+      .player-grid {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+      .stats-row {
+        grid-template-columns: 1fr;
+        gap: 24px;
+      }
+      .stat-item {
+        border-right: none;
+        border-bottom: 1px solid rgba(228,196,126,0.2);
+        padding-bottom: 12px;
+      }
+      .song-title {
+        font-size: 32px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  
+  <!-- linha de login + LED integrado no canto superior direito -->
+  <div class="topbar">
+    <div class="brand">
+      <div class="logo-circle">A</div>
+      <div>
+        <h1>AURUM FM</h1>
+        <p>The Golden Standard of Sound</p>
+      </div>
+    </div>
+    <div style="display: flex; gap: 15px; align-items: center;">
+      <!-- Área de login dinâmica -->
+      <div id="userWidget">
+        <button class="login-btn" id="openLoginModalBtn">🔑 LOGIN</button>
+      </div>
+      <!-- LED superior direito piscando -->
+      <div class="live-led">
+        <div class="led blink-green" id="statusLed"></div>
+        <span class="live-text">AO VIVO</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Banner -->
+  <div class="glow-card">
+    <img src="https://images.unsplash.com/photo-1508700115892-45ecd05ae2ad?q=80&w=2069&auto=format" class="banner-img" alt="Studio Banner">
+  </div>
+
+  <!-- Player principal -->
+  <div class="glow-card player-grid">
+    <div class="vinyl-logo">🎧</div>
+    <div>
+      <div class="now-info">
+        <div class="now-playing-label">TOCANDO AGORA</div>
+        <div class="song-title" id="dynamicTitle">AURUM FM Global</div>
+        <div class="song-sub" id="dynamicSub">The Golden Standard of Sound</div>
+      </div>
+      
+      <!-- EQUALIZADOR animado 6 barras -->
+      <div class="equalizer" id="equalizer">
+        <div class="eq-bar"></div><div class="eq-bar"></div><div class="eq-bar"></div>
+        <div class="eq-bar"></div><div class="eq-bar"></div><div class="eq-bar"></div>
+      </div>
+
+      <button class="play-circle" id="playBtn">▶</button>
+      <audio id="radio" controls style="display: none;"></audio>
+      <!-- Controle visível opcional, mas deixamos oculto e usamos o botão custom, mas também visível opcional: -->
+      <div style="margin-top: 10px; opacity: 0.7;">
+        <audio id="radioVisible" controls style="width: 100%; border-radius: 30px;"></audio>
+      </div>
+    </div>
+  </div>
+
+  <!-- Stats cards -->
+  <div class="glow-card stats-row">
+    <div class="stat-item"><div class="stat-value" id="listenerCount">1.8K</div><div>OUVINTES AGORA</div></div>
+    <div class="stat-item"><div class="stat-value">🌍 32</div><div>PAÍSES</div></div>
+    <div class="stat-item"><div class="stat-value">🎵 24/7</div><div>HIGH QUALITY</div></div>
+  </div>
+
+  <!-- Configurar stream -->
+  <div class="glow-card stream-section">
+    <h2 style="color:#e4c47e;">🎛️ CONFIGURAR STREAM (M3U / MP3)</h2>
+    <p>Insira o link da sua transmissão para carregar a rádio.</p>
+    <div class="stream-flex">
+      <input type="text" id="streamUrl" placeholder="https://exemplo.com/stream.mp3  ou .m3u" value="">
+      <button class="gold-btn" onclick="updateStream()">ATUALIZAR STREAM</button>
+    </div>
+    <div style="margin-top: 12px; font-size: 13px; color:#c9b179;">🔊 Exemplo: https://icecast.radio.com/stream.mp3</div>
+  </div>
+
+  <footer>
+    ✦ AURUM FM – The Golden Standard of Sound ✦ <br>
+    © 2025 — Transmissão cristalina e elegância sonora
+  </footer>
+</div>
+
+<!-- MODAL LOGIN -->
+<div id="loginModal" class="modal">
+  <div class="modal-card">
+    <h2 style="color:#e4c47e; margin-bottom: 20px;">🎧 Acesso AURUM</h2>
+    <input type="text" id="loginUser" placeholder="Usuário" autocomplete="off">
+    <input type="password" id="loginPass" placeholder="Senha">
+    <div style="margin-top: 20px;">
+      <button id="confirmLoginBtn">ENTRAR</button>
+      <button id="closeModalBtn" class="close-modal">FECHAR</button>
+    </div>
+    <p style="margin-top: 18px; font-size: 12px;">Demo: qualquer nome / senha: "gold" ou deixe em branco</p>
+  </div>
+</div>
+
+<script>
+  // --- Elementos principais
+  const radioPlayer = document.getElementById('radioVisible');
+  const playBtn = document.getElementById('playBtn');
+  const eqBars = document.querySelectorAll('.eq-bar');
+  const ledDiv = document.getElementById('statusLed');
+  const dynamicTitleSpan = document.getElementById('dynamicTitle');
+  const dynamicSubSpan = document.getElementById('dynamicSub');
+  const streamInput = document.getElementById('streamUrl');
+  let isPlaying = false;
+  let animationInterval = null;
+  
+  // Estado do LED e nome do usuário logado
+  let loggedUser = null;
+
+  // --- Sistema de Login (simples, apenas para demonstrar)
+  const modal = document.getElementById('loginModal');
+  const openLoginBtn = document.getElementById('openLoginModalBtn');
+  const closeModalBtn = document.getElementById('closeModalBtn');
+  const confirmLoginBtn = document.getElementById('confirmLoginBtn');
+  const userWidget = document.getElementById('userWidget');
+
+  function updateUserWidget() {
+    if (loggedUser) {
+      userWidget.innerHTML = `<div class="user-badge">✨ ${loggedUser} <span style="margin-left: 8px; cursor:pointer;" id="logoutBtn">🚪</span></div>`;
+      const logoutBtn = document.getElementById('logoutBtn');
+      if (logoutBtn) logoutBtn.onclick = () => { loggedUser = null; updateUserWidget(); };
+    } else {
+      userWidget.innerHTML = `<button class="login-btn" id="openLoginModalBtn">🔑 LOGIN / VIP</button>`;
+      document.getElementById('openLoginModalBtn')?.addEventListener('click', () => {
+        modal.classList.add('active');
+      });
+    }
+    // reattach event
+    const newOpenBtn = document.getElementById('openLoginModalBtn');
+    if (newOpenBtn && !loggedUser) newOpenBtn.addEventListener('click', () => modal.classList.add('active'));
+  }
+
+  openLoginBtn?.addEventListener('click', () => modal.classList.add('active'));
+  closeModalBtn.addEventListener('click', () => modal.classList.remove('active'));
+  confirmLoginBtn.addEventListener('click', () => {
+    const user = document.getElementById('loginUser').value.trim();
+    const pass = document.getElementById('loginPass').value.trim();
+    // Condição simples: senha gold ou qualquer usuário com campo não vazio (demonstração)
+    if ((user !== "" && pass === "gold") || (user !== "" && pass === "") || (user === "admin" && pass === "admin")) {
+      loggedUser = user || "Ouvinte";
+      alert(`Bem-vindo, ${loggedUser}! Bem-vindo ao padrão ouro.`);
+      modal.classList.remove('active');
+      updateUserWidget();
+      // efeito extra no título
+      dynamicTitleSpan.innerHTML = `✨ AURUM VIP ✨`;
+      setTimeout(() => {
+        if(radioPlayer.src && !radioPlayer.paused) dynamicTitleSpan.innerHTML = `AURUM FM Global`;
+        else dynamicTitleSpan.innerHTML = `AURUM FM Global`;
+      }, 3000);
+    } else {
+      alert("Acesso negado. Use qualquer nome e senha: gold (ou deixe senha em branco p/ demonstração)");
+    }
+    document.getElementById('loginUser').value = '';
+    document.getElementById('loginPass').value = '';
+  });
+
+  // Inicializa widget
+  updateUserWidget();
+
+  // Função para animação do equalizador (ativa apenas se estiver tocando)
+  function startEqualizerAnimation() {
+    if (animationInterval) clearInterval(animationInterval);
+    animationInterval = setInterval(() => {
+      if (!isPlaying) {
+        eqBars.forEach(bar => {
+          bar.classList.remove('active');
+          bar.style.height = '12px';
+        });
+        return;
+      }
+      // Simula variação de áudio baseado em random + sensibilidade
+      eqBars.forEach((bar, idx) => {
+        bar.classList.add('active');
+        let randomHeight = Math.floor(Math.random() * 38) + 8;
+        // garante animação mais fluida mas com efeito visual
+        bar.style.height = `${randomHeight}px`;
+        bar.style.animationDuration = `${0.2 + Math.random() * 0.3}s`;
+      });
+    }, 180);
+  }
+
+  // Parar equalizador mas manter aparência base
+  function stopEqualizerVisual() {
+    if (animationInterval) clearInterval(animationInterval);
+    eqBars.forEach(bar => {
+      bar.classList.remove('active');
+      bar.style.height = '10px';
+    });
+    animationInterval = null;
+  }
+
+  // Alternar led baseado em playing / erro
+  function updateLedByState(playing, errorFlag = false) {
+    if (errorFlag) {
+      ledDiv.classList.remove('blink-green');
+      ledDiv.classList.add('blink-red');
+    } else if (playing) {
+      ledDiv.classList.remove('blink-red');
+      ledDiv.classList.add('blink-green');
+    } else {
+      ledDiv.classList.remove('blink-green');
+      ledDiv.classList.add('blink-red');
+    }
+  }
+
+  // Atualizar informações com metadados simulados (melhoria da qualidade)
+  function updateStationMeta() {
+    if (!radioPlayer.src) return;
+    const stationList = [
+      { title: "AURUM GOLD SESSION", sub: "Electronic & Deep House" },
+      { title: "LUXURY LOUNGE", sub: "Jazz & Bossa Nova" },
+      { title: "THE GOLDEN HOUR", sub: "Classic Rock & Pop" },
+      { title: "AURUM FM Worldwide", sub: "Top 40 Global Hits" },
+      { title: "CHILL GOLD", sub: "Lo-fi / Ambient" }
+    ];
+    let idx = Math.floor(Math.random() * stationList.length);
+    if (radioPlayer.src && isPlaying) {
+      dynamicTitleSpan.innerHTML = stationList[idx].title;
+      dynamicSubSpan.innerHTML = stationList[idx].sub;
+    } else {
+      dynamicTitleSpan.innerHTML = "AURUM FM Global";
+      dynamicSubSpan.innerHTML = "The Golden Standard of Sound";
+    }
+  }
+
+  let metaInterval = null;
+  function startMetaRotation() {
+    if (metaInterval) clearInterval(metaInterval);
+    metaInterval = setInterval(() => {
+      if (isPlaying && radioPlayer.src) updateStationMeta();
+      else if (!isPlaying) {
+        dynamicTitleSpan.innerHTML = "AURUM FM Global";
+        dynamicSubSpan.innerHTML = "The Golden Standard of Sound";
+      }
+    }, 8000);
+  }
+
+  // Função principal de play/pause e animações
+  function toggleRadio() {
+    if (!radioPlayer.src || radioPlayer.src === window.location.href || radioPlayer.src === "") {
+      alert("🔊 Primeiro insira o link da stream na seção 'Configurar Stream' acima.");
+      return;
+    }
+    
+    if (radioPlayer.paused) {
+      radioPlayer.play().then(() => {
+        isPlaying = true;
+        playBtn.innerHTML = '⏸';
+        updateLedByState(true, false);
+        startEqualizerAnimation();
+        // Simula contagem de ouvintes dinâmica
+        let currentListeners = parseInt(document.getElementById('listenerCount').innerText.replace('K','')) * 1000 || 1800;
+        setInterval(() => {
+          if(isPlaying){
+            let variation = Math.floor(Math.random() * 180) - 50;
+            let newVal = Math.max(850, Math.min(3200, currentListeners + variation));
+            if(newVal > 2000) document.getElementById('listenerCount').innerHTML = (newVal/1000).toFixed(1)+'K';
+            else document.getElementById('listenerCount').innerHTML = newVal;
+            currentListeners = newVal;
+          }
+        }, 15000);
+      }).catch(err => {
+        console.warn(err);
+        alert("Erro ao carregar stream. Verifique o link e se é acessível (CORS/HTTPS).");
+        updateLedByState(false, true);
+        isPlaying = false;
+        playBtn.innerHTML = '▶';
+        stopEqualizerVisual();
+      });
+    } else {
+      radioPlayer.pause();
+      isPlaying = false;
+      playBtn.innerHTML = '▶';
+      updateLedByState(false, false);
+      stopEqualizerVisual();
+    }
+  }
+
+  playBtn.addEventListener('click', toggleRadio);
+
+  // Atualizar stream
+  window.updateStream = function() {
+    let url = streamInput.value.trim();
+    if (!url) {
+      alert("🎵 Cole uma URL válida de streaming (MP3/M3U)");
+      return;
+    }
+    // Se estava tocando, paramos antes de trocar a source
+    if (isPlaying) {
+      radioPlayer.pause();
+      isPlaying = false;
+      playBtn.innerHTML = '▶';
+      stopEqualizerVisual();
+      updateLedByState(false, false);
+    }
+    radioPlayer.src = url;
+    radioPlayer.load();
+    dynamicTitleSpan.innerHTML = "STREAM CARREGADA";
+    dynamicSubSpan.innerHTML = "Aperte Play para ouvir";
+    setTimeout(() => {
+      if(!isPlaying) {
+        dynamicTitleSpan.innerHTML = "AURUM FM Ready";
+        dynamicSubSpan.innerHTML = "Stream pronta, clique em play";
+      }
+    }, 2000);
+    alert("✅ Stream atualizada! Pressione o botão play para iniciar a transmissão.");
+    // reset led status para verde tentativa
+    updateLedByState(false, false);
+  };
+
+  // Eventos de erro na mídia
+  radioPlayer.addEventListener('error', (e) => {
+    console.error("Erro de stream", e);
+    if(isPlaying){
+      isPlaying = false;
+      playBtn.innerHTML = '▶';
+      stopEqualizerVisual();
+      updateLedByState(false, true);
+      alert("❌ O link da stream pode estar inválido ou offline. Atualize o link.");
+    }
+  });
+
+  radioPlayer.addEventListener('playing', () => {
+    isPlaying = true;
+    playBtn.innerHTML = '⏸';
+    updateLedByState(true, false);
+    startEqualizerAnimation();
+    startMetaRotation();
+  });
+  radioPlayer.addEventListener('pause', () => {
+    isPlaying = false;
+    playBtn.innerHTML = '▶';
+    updateLedByState(false, false);
+    stopEqualizerVisual();
+    if(metaInterval) clearInterval(metaInterval);
+  });
+
+  // Inicializar equalizador parado
+  stopEqualizerVisual();
+  updateLedByState(false, false);
+  startMetaRotation();
+  
+  // Exemplo de stream dummy vazio mas com placeholder
+  radioPlayer.src = "";
+  
+  // Simular efeito de equalizador mesmo parado?
+  // Resposta final: melhoria completa
+  // Gerar contagem dinâmica inicial
+  setInterval(() => {
+    if(isPlaying && radioPlayer.src){
+      let span = document.getElementById('listenerCount');
+      let raw = parseInt(span.innerText.replace('K','')) * (span.innerText.includes('K')?1000:1);
+      if(isNaN(raw)) raw = 1780;
+      let delta = Math.floor(Math.random() * 70) - 25;
+      let novo = Math.max(940, Math.min(3400, raw+delta));
+      if(novo > 2000) span.innerHTML = (novo/1000).toFixed(1)+'K';
+      else span.innerHTML = novo;
+    }
+  }, 24000);
+  
+</script>
+</body>
+</html>
